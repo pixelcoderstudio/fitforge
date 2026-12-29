@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #101112;
+  --color-graphite: #1B1D1F;
+  --color-lime: #C6FF3D;
+  --color-fog: #A5A7A8;
+  --color-bone: #F4F5F1;
+
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #101112;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #101112;
+  color: #ffffff;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Shared container */
+.container-forge {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 1380px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+@media (min-width: 640px) {
+  .container-forge {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container-forge {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Selection styling */
+::selection {
+  background-color: #C6FF3D;
+  color: #101112;
+}
+
+/* Visible keyboard focus states */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #C6FF3D;
+  outline-offset: 3px;
+}
+
+/* Hide scrollbars on horizontal filter strips while preserving scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Editorial typography helpers */
+.display-hero {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  font-size: clamp(2.3rem, 5.3vw, 5.3rem);
+}
+
+.display-xl {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.93;
+  font-size: clamp(2.5rem, 6vw, 5.4rem);
+}
+
+.display-lg {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+}
+
+.display-md {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-size: clamp(1.5rem, 2.6vw, 2.35rem);
+}
+
+.text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+}
+
+.text-stroke-dark {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(16, 17, 18, 0.14);
+}
+
+/* Subtle architectural grid background */
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(16, 17, 18, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 17, 18, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.bg-diag-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(198, 255, 61, 0.12),
+    rgba(198, 255, 61, 0.12) 2px,
+    transparent 2px,
+    transparent 10px
+  );
+}
+
+/* Scroll reveal animations */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Modal entrance */
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.animate-modal-in {
+  animation: modalIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heroRevealZoom {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.hero-kenburns {
+  animation: heroRevealZoom 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shineSweep {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(250%) skewX(-20deg); }
+}
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  pointer-events: none;
+  transform: translateX(-120%) skewX(-20deg);
+}
+.btn-shine:hover::after {
+  animation: shineSweep 0.75s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+/* Marquee */
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+}
+.animate-marquee-reverse {
+  animation: marqueeScroll 44s linear infinite reverse;
+}
+.animate-marquee-photo {
+  animation: marqueeScroll 58s linear infinite;
+}
+.animate-marquee-photo-reverse {
+  animation: marqueeScroll 64s linear infinite reverse;
+}
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-reverse,
+.marquee-wrapper:hover .animate-marquee-photo,
+.marquee-wrapper:hover .animate-marquee-photo-reverse {
+  animation-play-state: paused;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: slowSpin 30s linear infinite;
+}
+
+/* Soft ambient electric-lime glow for dark atmospheric sections */
+.ambient-glow {
+  position: relative;
+}
+.ambient-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 70% at 82% 12%, rgba(198, 255, 61, 0.09), transparent 65%);
+}
+.ambient-glow > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.animate-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Custom scrollbar for dark surfaces */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #101112;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2f32;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4145;
+}
+
+/* Date input calendar icon visibility on dark surfaces */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+/* Range slider styling */
+input[type="range"] {
+  accent-color: #C6FF3D;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-marquee-photo,
+  .animate-marquee-photo-reverse,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+  .marquee-wrapper {
+    overflow-x: auto !important;
+  }
+}

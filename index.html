@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101112" />
+    <meta name="author" content="PixelCoderStudio at Megamart — Template 32 FitForge" />
+    <meta name="keywords" content="FitForge, gym website, fitness club template, personal training, strength training, fitness membership, PixelCoderStudio" />
+    <meta
+      name="description"
+      content="FitForge — Premium fitness club, strength & conditioning programs, expert personal trainers, weekly classes and memberships. Template 32 by PixelCoderStudio."
+    />
+    <meta property="og:site_name" content="FitForge — Performance Club" />
+    <meta property="og:title" content="FitForge — Build Strength. Define Your Limits." />
+    <meta
+      property="og:description"
+      content="Train with structure, not hype. Explore world-class facilities, coaching programs, group classes and flexible memberships."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://images.pexels.com/photos/896058/pexels-photo-896058.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FitForge — Build Strength. Define Your Limits." />
+    <meta
+      name="twitter:description"
+      content="Train with structure, not hype. Explore world-class facilities, coaching programs, group classes and flexible memberships."
+    />
+    <meta
+      name="twitter:image"
+      content="https://images.pexels.com/photos/896058/pexels-photo-896058.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop"
+    />
+
+    <!-- Inline SVG favicon (works in single-file builds without external requests) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101112'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='12.5' fill='none' stroke='%23C6FF3D' stroke-opacity='0.45' stroke-width='3'/%3E%3Cpath d='M17 12H52L46.8 22.5H28.5V31H44L39.2 41.5H28.5V52H16V12H17Z' fill='%23C6FF3D'/%3E%3C/svg%3E"
+    />
+    <!-- PNG fallback icon & Apple Touch icon (also provided as files in public/) -->
+    <!-- Inline PNG icons for crisp cross-browser & iOS tab icons in single-file builds -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAAXNSR0IArs4c6QAAAk1JREFUSIlj/P//PwMDAwMDw/uPr5dt6n704vqHL49///vGQDpgZeIS4JGVE9eK8i8V5BeBCDJCLNhzZPXafe0/f3/58uHfm2e/v3/5S4YFnDzMItKsPPxMbMy8IS4VLjahDAwMLAwMDPuOrVm2s/rdi98XD3398Joco5GBoDiLvu2fZTurGf4zuNiGMr59/6J6oufzJ+8Prv1EodHIwC6IT0pOsDV3B7OGscDtR6cPb/j059d/Klrw+slvOU3mH9/+Mj18dun969/fv/yjoukMDAzfPv/78Ob3g+eXWV59uPvpLZZw3/ZOm1RDLx/9Uu77EM79+Obv6w93mH78+fTzO3Wcv7TzNTL3x7d/P/58YqKK0QwMDNdPf7t0BEvuoZoFC1teYhWnjgXXT3+7dBh75mch3pRZVc/vXf6BVerZ/V+4dJFgwb3LPy4dJbmMolocDJgFJASRS5SArg03muDXT/82TH9LJQsiBTEF10x6g18XRUH058//tZNpacH+VR8+YivHqGPB////V/UTcD6J+eDK968fEe69d/Xn07s48xc5FsyqfDEiMxrtLWBl4mbnook1HFxMLEzcLIK8MgIiHzClvYSuUmiBgCiLELcMk4SwsoAYK68QM4XGYZjOLCDGLCGiwhTgksHGwm7sxENdC4ydeVmZOAJcM5kUZDUC7EsFxVms/fjYOBkpN5qdi9Haj49PmDnIsVJBVg2l8fv506c3z/58/fj3zx9yWnms7IxcPMwiUqy8fLwhTpXONqGI1jW1m+8lgvyiEEEALr/2VjF7HsYAAAAASUVORK5CYII=" />
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>FitForge — Build Strength. Define Your Limits.</title>
+  </head>
+  <body class="bg-[#101112] text-white antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

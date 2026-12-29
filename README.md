@@ -239,4 +239,3 @@ FitForge Template 32 is a **front-end website template**. By design:
 - No authentication server exists—"Member Dashboard" is a local demo workspace, not a real secure login.
 - No payments are collected and no real bookings, emails, or messages are transmitted.
 - Calculator results are mathematical estimates based on the Mifflin–St Jeor equation, **not medical advice or a personalized nutrition prescription**.
-"# fitforge" 
